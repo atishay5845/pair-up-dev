@@ -28,39 +28,45 @@ const Requests = () => {
 
   // Fetch incoming connection requests.
   const fetchRequests = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError("");
+  try {
+    setLoading(true);
+    setError("");
 
-      const response = await fetch(
-        `${BASE_URL}/user/requests/received`,
-        {
-          method: "GET",
-          credentials: "include",
-        }
+    const response = await fetch(
+      `${BASE_URL}/user/requests/received`,
+      {
+        method: "GET",
+        credentials: "include",
+      }
+    );
+
+    const contentType = response.headers.get("content-type") || "";
+
+    const data = contentType.includes("application/json")
+      ? await response.json()
+      : { message: await response.text() };
+
+    console.log("Requests API status:", response.status);
+    console.log("Requests API response:", data);
+
+    if (!response.ok) {
+      throw new Error(
+        data.message || `Request failed with status ${response.status}`
       );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || `Request failed: ${response.status}`
-        );
-      }
-
-      if (!Array.isArray(data?.data)) {
-        throw new Error("Invalid request data received from server.");
-      }
-
-      dispatch(addRequest(data.data));
-    } catch (err) {
-      console.error("Error fetching requests:", err);
-      setError(err.message || "Failed to load connection requests.");
-    } finally {
-      setLoading(false);
     }
-  }, [dispatch]);
 
+    if (!Array.isArray(data.data)) {
+      throw new Error("API response does not contain a requests array.");
+    }
+
+    dispatch(addRequest(data.data));
+  } catch (err) {
+    console.error("Error fetching requests:", err);
+    setError(err.message || "Failed to load connection requests.");
+  } finally {
+    setLoading(false);
+  }
+}, [dispatch]);
   useEffect(() => {
     fetchRequests();
   }, [fetchRequests]);

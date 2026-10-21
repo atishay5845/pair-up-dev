@@ -8,7 +8,7 @@ const appStore = configureStore({
     user: userReducer,
     feed: feedReducer,
     connections: connectionsReducer,
-    request: requestReducer,
+    requests: requestReducer,
   },
 });
 

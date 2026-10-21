@@ -13,23 +13,42 @@ const User = require("../models/user");
 userRouter.get("/user/requests/received", userAuth, async (req, res) => {
     try {
         const loggedInUser = req.user;
-        const connectionRequest = await ConnectionRequest.find({
-            toUserId: loggedInUser._id,
-            status: "interested"
-        }).populate("fromUserId", "firstName lastName photoUrl age gender about skills");
-        if (!connectionRequest) {
-            return res.status(404).send("No Connection Request Found!");
+
+        if (!loggedInUser?._id) {
+            return res.status(401).json({
+                message: "User is not authenticated.",
+            });
         }
 
-        res.json({
-            message: "Connection Request Fetched Successfully!",
-            data: connectionRequest
+        const connectionRequests = await ConnectionRequest.find({
+            toUserId: loggedInUser._id,
+            status: "interested",
+        }).populate(
+            "fromUserId",
+            "firstName lastName photoUrl age gender about skills"
+        );
+
+        console.log(
+            "Logged-in user:",
+            loggedInUser._id.toString()
+        );
+
+        console.log(
+            "Received requests found:",
+            connectionRequests.length
+        );
+
+        return res.status(200).json({
+            message: "Connection requests fetched successfully.",
+            data: connectionRequests,
         });
-
     } catch (err) {
-        res.status(400).send("error: " + err.message);
-    }
+        console.error("Error fetching received requests:", err);
 
+        return res.status(500).json({
+            message: err.message || "Failed to fetch connection requests.",
+        });
+    }
 });
 
 const USER_SAFE_DATA =
