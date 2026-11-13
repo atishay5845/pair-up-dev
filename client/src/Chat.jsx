@@ -194,6 +194,7 @@ const Chat = () => {
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({
             behavior: "smooth",
+            block: "nearest",
         });
     }, [activeMessages.length, activeContactId]);
 

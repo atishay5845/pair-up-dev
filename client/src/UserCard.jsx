@@ -35,6 +35,10 @@ const UserCard = ({
         event.currentTarget.onerror = null;
         event.currentTarget.src = defaultPhoto;
     };
+    // const onChat = () => {
+    //     // Navigate to the chat page with the user's ID as a query parameter
+    //     window.location.href = `/chat?userId=${user.id}`;
+    // }
 
     return (
         <article className="group flex w-full max-w-[340px] flex-col overflow-hidden rounded-3xl border border-white/[0.09] bg-[#141925] shadow-[0_12px_40px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-1.5 hover:border-indigo-400/40 hover:shadow-[0_20px_55px_rgba(79,70,229,0.15)]">
@@ -222,6 +226,7 @@ const UserCard = ({
                             )}
                             Interested
                         </button>
+                        
                     </div>
                 )}
             </div>

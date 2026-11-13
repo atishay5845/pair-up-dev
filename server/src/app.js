@@ -4,6 +4,7 @@ const app = express();
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const { port } = require("./config/env");
+const http = require("http");
 // const { corsOrigin, isProduction, port } = require("./config/env");
 
 app.use(
@@ -26,9 +27,26 @@ app.use("/", profileRouter);
 app.use("/", requestRouter);
 app.use("/", userRouter);
 
+//create an HTTP server using the Express app 
+const server = http.createServer(app);
+
+const socket = require("socket.io");
+const io = socket(server, {
+  cors: {
+    origin: "http://localhost:5173",
+    credentials: true
+  }
+});//create a new instance of the Socket.IO server and attach it to the HTTP server. It also sets up CORS options for the Socket.IO server.
+
+io.on("connection", (socket) => {
+    // Handle socket events here
+});
+
+
+
 connectDB().then(() => {
   console.log("Connected to database");
-  app.listen(port, () => {
+  server.listen(port, () => {
     console.log(`Server is running on port ${port}`);
   });
 }).catch((error) => {
