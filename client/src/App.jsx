@@ -14,6 +14,7 @@ import Profile from "./Profile";
 import Feed from "./Feed";
 import Connections from "./Connections";
 import Requests from "./Requests";
+import Chat from "./Chat";
 
 function App() {
     return (
@@ -36,6 +37,7 @@ function App() {
                                 element={<Connections />}
                             />
                             <Route path="/requests" element={<Requests />} />
+                            <Route path="/chat" element={<Chat />} />
                         </Routes>
                     </div>
 

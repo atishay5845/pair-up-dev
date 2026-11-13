@@ -58,6 +58,7 @@ const Navbar = () => {
         { label: "Discover", to: "/feed" },
         { label: "Connections", to: "/connections" },
         { label: "Requests", to: "/requests" },
+        { label: "Chat", to: "/chat" },
     ];
 
     const avatarFallback =
