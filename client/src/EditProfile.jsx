@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { BASE_URL } from "./utils/constants";
 import UserCard from "./UserCard";
 
 const EditProfile = ({ user }) => {
@@ -79,7 +80,7 @@ const EditProfile = ({ user }) => {
         http://localhost:5000/profile/edit
       */
       const response = await fetch(
-        "http://localhost:5000/profile/edit",
+        `${BASE_URL}/profile/edit`,
         {
           method: "PATCH",
 
