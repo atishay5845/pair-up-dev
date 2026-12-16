@@ -73,12 +73,7 @@ const EditProfile = ({ user }) => {
     try {
       setSaving(true);
 
-      /*
-        Change this URL if your backend route is different.
-
-        Example:
-        http://localhost:5000/profile/edit
-      */
+     
       const response = await fetch(
         `${BASE_URL}/profile/edit`,
         {
